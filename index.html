@@ -29,13 +29,13 @@
     position:relative;overflow:hidden;background:#000;
     width:100dvw;height:100dvh;
   }
-  .slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility .9s;z-index:1}
+  .slide{position:absolute;top:0;left:0;right:0;bottom:0;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility .9s;z-index:1}
   .slide.active{opacity:1;visibility:visible;z-index:2}
   .slide.leaving{opacity:0;visibility:visible;z-index:1}
   .p-only{display:none}
 
   /* Fotos e vídeos de fundo, horizontais, tela cheia */
-  .bg,.bg-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%}
+  .bg,.bg-video{position:absolute;top:0;left:0;right:0;bottom:0;width:100%;height:100%;object-fit:cover;object-position:center 42%}
   .bg.pos-l{object-position:34% 42%}
   .bg.pos-r{object-position:66% 42%}
   .slide.active .bg{animation:kenburns 9s ease-out both}
@@ -47,7 +47,7 @@
   @keyframes panRight{from{transform:scale(1.15) translateX(-2.2%)}to{transform:scale(1.15) translateX(2.2%)}}
   @keyframes zoomOut{from{transform:scale(1.18)}to{transform:scale(1.04)}}
   /* Véu forte embaixo e à esquerda: foto aparece, texto lê de longe */
-  .shade{position:absolute;inset:0;background:
+  .shade{position:absolute;top:0;left:0;right:0;bottom:0;background:
     linear-gradient(0deg,rgba(0,0,0,.95) 0%,rgba(0,0,0,.82) 36%,rgba(0,0,0,.34) 64%,rgba(0,0,0,.12) 82%),
     linear-gradient(90deg,rgba(0,0,0,.55) 0%,transparent 55%),
     linear-gradient(180deg,rgba(0,0,0,.72) 0%,transparent 24%)}
@@ -61,7 +61,7 @@
   .shade.grade-shade{background:linear-gradient(180deg,rgba(0,0,0,.92),rgba(0,0,0,.85) 52%,rgba(0,0,0,.95))}
 
   .content{
-    position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:flex-end;
+    position:absolute;top:0;left:0;right:0;bottom:0;z-index:3;display:flex;flex-direction:column;justify-content:flex-end;
     padding:calc(var(--u)*11) var(--safe) calc(var(--u)*9.4);
     text-shadow:0 calc(var(--u)*.22) calc(var(--u)*1.5) rgba(0,0,0,.9);
   }
@@ -303,7 +303,7 @@
   }
 
   /* Stories de alunos */
-  .story-bg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(38px) brightness(.45);transform:scale(1.15)}
+  .story-bg{position:absolute;top:-40px;left:-40px;right:-40px;bottom:-40px;background-size:cover;background-position:center;filter:blur(38px) brightness(.45);transform:scale(1.15)}
   .story-img{position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);height:100%;aspect-ratio:9/16;object-fit:cover;box-shadow:0 0 90px rgba(0,0,0,.85)}
   .story-tag{position:absolute;left:calc(var(--u)*5);bottom:calc(var(--u)*7);z-index:3;text-shadow:0 2px 18px rgba(0,0,0,.9)}
   .story-tag .kicker{font-size:calc(var(--u)*2.2);letter-spacing:.28em;text-transform:uppercase;color:#ffb3ad;font-weight:800}
@@ -312,7 +312,7 @@
 
   /* Template: quer aparecer aqui */
   .cta-slide{background:radial-gradient(90% 120% at 50% 42%,#2a0608 0%,#050506 65%)}
-  .cta-wrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 calc(var(--u)*8)}
+  .cta-wrap{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 calc(var(--u)*8)}
   .cta-kicker{font-size:calc(var(--u)*2.4);letter-spacing:.32em;text-transform:uppercase;color:#ffb3ad;font-weight:800;margin-bottom:calc(var(--u)*2)}
   .cta-title{font-family:"Anton",sans-serif;font-size:calc(var(--u)*11);line-height:.98;text-transform:uppercase}
   .cta-title .red{color:var(--red2)}
@@ -323,7 +323,7 @@
 </head>
 <body>
 <main class="stage" id="stage" tabindex="-1" aria-label="Painel em loop para alunos da Melburn Fitness Unidade Agari">
-  <section class="slide welcome" data-duration="9000">
+  <section class="slide welcome active" data-duration="9000">
     <img class="bg" src="assets/foto-espaco.jpg" alt="Salão de musculação da Melburn Agari">
     <div class="shade center"></div>
     <div class="content center">
@@ -727,6 +727,7 @@
 (function autoRefresh(){
   function hash(t){var h=0;for(var i=0;i<t.length;i++){h=((h<<5)-h+t.charCodeAt(i))|0;}return h;}
   function fetchPage(cb){
+    if(!window.fetch){return;}
     fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})
       .then(function(r){return r.text();}).then(cb).catch(function(){});
   }
