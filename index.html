@@ -27,7 +27,7 @@
   }
   .stage{
     position:relative;overflow:hidden;background:#000;
-    width:100dvw;height:100dvh;
+    width:100vw;height:100vh;width:100dvw;height:100dvh;
   }
   .slide{position:absolute;top:0;left:0;right:0;bottom:0;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility .9s;z-index:1}
   .slide.active{opacity:1;visibility:visible;z-index:2}
@@ -48,12 +48,12 @@
   @keyframes zoomOut{from{transform:scale(1.18)}to{transform:scale(1.04)}}
   /* Véu forte embaixo e à esquerda: foto aparece, texto lê de longe */
   .shade{position:absolute;top:0;left:0;right:0;bottom:0;background:
-    linear-gradient(0deg,rgba(0,0,0,.95) 0%,rgba(0,0,0,.82) 36%,rgba(0,0,0,.34) 64%,rgba(0,0,0,.12) 82%),
+    linear-gradient(0deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.55) 34%,rgba(0,0,0,.15) 62%,rgba(0,0,0,.05) 82%),
     linear-gradient(90deg,rgba(0,0,0,.55) 0%,transparent 55%),
     linear-gradient(180deg,rgba(0,0,0,.72) 0%,transparent 24%)}
   .shade.center{background:
-    radial-gradient(ellipse at 50% 46%,rgba(0,0,0,.44),rgba(0,0,0,.9) 86%),
-    linear-gradient(0deg,rgba(0,0,0,.94),transparent 42%),
+    radial-gradient(ellipse at 50% 46%,rgba(0,0,0,.18),rgba(0,0,0,.62) 88%),
+    linear-gradient(0deg,rgba(0,0,0,.82),transparent 40%),
     linear-gradient(180deg,rgba(0,0,0,.72),transparent 22%)}
   .shade.video-shade{background:
     linear-gradient(0deg,rgba(0,0,0,.9) 0%,transparent 38%),
@@ -219,7 +219,7 @@
       linear-gradient(180deg,rgba(0,0,0,.78) 0%,transparent 24%)}
     .shade.center{background:
       radial-gradient(ellipse at 50% 46%,rgba(0,0,0,.46),rgba(0,0,0,.9) 84%),
-      linear-gradient(0deg,rgba(0,0,0,.94),transparent 42%),
+      linear-gradient(0deg,rgba(0,0,0,.82),transparent 40%),
       linear-gradient(180deg,rgba(0,0,0,.78),transparent 22%)}
     .shade.video-shade{background:
       linear-gradient(0deg,rgba(0,0,0,.92) 0%,transparent 36%),
