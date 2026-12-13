@@ -666,6 +666,8 @@
 
   // Relógio, saudação e status da unidade (America/Sao_Paulo)
   var HOURS={0:[9,13],1:[5.5,23],2:[5.5,23],3:[5.5,23],4:[5.5,23],5:[5.5,23],6:[9,17]};
+  var WEEKDAY=["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
+  var MONTHS=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
   function fmt(h){var hh=Math.floor(h),mm=Math.round((h-hh)*60);return hh+"h"+(mm?String(mm).padStart(2,"0"):"");}
   function updateClock(){
     var now=new Date(new Date().toLocaleString("en-US",{timeZone:"America/Sao_Paulo"}));
